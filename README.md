@@ -1,65 +1,80 @@
 # 🧗 Climbing Beta
-### Computer Vision-Based Climbing Hold Detection & Laser Guidance System
+### AI-Based Climbing Hold Detection & Laser Guidance System
 
 **초보 클라이머를 위한 AI 기반 클라이밍 홀드 인식 및 실시간 경로 안내 시스템**
 
-## 프로젝트 요약
-YOLO 기반 홀드 검출, depth camera 기반 3D 좌표 추정, MediaPipe 기반 인체 관절 추적 기술을 결합하여 사용자의 클라이밍 동작을 분석하고, 서보모터와 레이저 포인터를 통해 다음 목표 홀드를 안내하는 시스템입니다.
+***요약***
+Intel RealSense Depth Camera와 Computer Vision 기술을 활용하여 클라이밍 홀드를 인식하고, 사용자의 관절 움직임을 통해 성공/실패 판단을 통해 클라이밍을 보조하는 시스템이다.
+Depth Camera/YOLO-홀드 검출, Depth Camera/Mediapipe-3D기반으로 인체 관절 추적을 통하여 사용자가 목표 홀드에 도달했는지 판단, 서보모터+레이저 포인터 : 목표 홀드를 포인팅해준다.
 
-<!-- 대표 시연 이미지 또는 GIF 삽입 -->
-<!-- 예시: ![Climbing Beta Demo](docs/images/demo.gif) -->
+<!-- 프로젝트 대표 시연 GIF -->
+<!-- ![Climbing Beta Demo](docs/images/demo.gif) -->
 
 ---
 
-## 🎯 Key Features
+## 🎯 Key Skills
 
-| Feature | Description |
+| Skill | Description |
 |---|---|
-| **Hold Detection** | YOLO Segmentation 기반 클라이밍 홀드 검출 및 위치·색상 인식 |
-| **3D Position Estimation** | Stereo Vision을 이용한 홀드의 3차원 좌표 계산 |
-| **Human Pose Tracking** | MediaPipe 기반 실시간 인체 관절 위치 추적 |
-| **Laser Guidance** | 서보모터 제어를 통한 목표 홀드 방향 레이저 안내 |
-| **Climbing Progress Monitoring** | 관절 위치와 홀드 영역의 상호작용을 분석하여 목표 도달 여부 판단 |
-| **Route Management** | CSV 기반 클라이밍 경로 관리 및 다음 목표 홀드 자동 전환 |
+| **AI Hold Detection** | YOLO 기반 클라이밍 홀드 검출 및 위치·색상 인식 |
+| **Depth-based 3D Localization** | Intel RealSense의 Depth 정보를 활용한 홀드의 3차원 위치 추정 |
+| **Human Pose Estimation** | MediaPipe 기반 실시간 인체 관절 위치 추적 |
+| **Grip & Block Detection** | 손·발과 홀드의 상호작용 및 신체에 의한 홀드 가림 판별 |
+| **Real-Time Monitoring** | 사용자 동작을 분석하여 목표 홀드 도달 여부 판단 |
+| **Laser Guide** | Arduino와 서보모터를 이용한 목표 홀드 레이저 가이드 |
+| **Voice Feedback** | 음성 안내를 통한 클라이밍 성공/실패 안내 |
 
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
-    A["depth camera Input"] --> B["YOLO Hold Detection"]
-    B --> C["Hold Matching & ID Assignment"]
-    C --> D["Stereo Vision 3D Reconstruction"]
-    D --> E["Target Hold Position"]
+    A["Intel RealSense Depth Camera"]
+    A --> B["RGB Image"]
+    A --> C["Depth Image"]
 
-    F["Camera Image"] --> G["MediaPipe Pose Tracking"]
-    G --> H["Joint Position Analysis"]
+    B --> D["YOLO Hold Detection"]
+    B --> E["MediaPipe Pose Estimation"]
 
-    E --> I["Target & Contact Monitoring"]
-    H --> I
+    C --> F["Depth Extraction"]
+    D --> G["Hold Pixel Coordinates"]
+    G --> F
 
-    I --> J["Route Progress Management"]
-    J --> K["Servo Angle Calculation"]
-    K --> L["Arduino Servo Control"]
-    L --> M["Laser Pointer Guidance"]
+    F --> H["3D Hold Position"]
+    E --> I["Joint Coordinates"]
+
+    H --> J["Grip & Occlusion Analysis"]
+    I --> J
+
+    J --> K["Climbing Progress Monitoring"]
+    K --> L["Target Route Management"]
+
+    L --> M["Servo Angle Calculation"]
+    M --> N["Arduino Servo Control"]
+    N --> O["Laser Guidance"]
+
+    K --> P["Voice Feedback"]
 ```
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
-| Computer Vision | OpenCV, YOLO, MediaPipe |
-| 3D Vision | Stereo Vision, Camera Calibration, Triangulation |
-| Hardware | Stereo Cameras, Arduino, Servo Motors |
+| Programming | Python, C/C++ |
+| Computer Vision | OpenCV, YOLO |
+| Pose Estimation | MediaPipe |
+| Depth Sensing | Intel RealSense |
+| 3D Position Estimation | Depth-based 3D Localization |
+| Embedded System | Arduino |
+| Actuator Control | MG996R Servo Motor |
+| Voice Feedback | gTTS |
 | Data Processing | NumPy, CSV |
-| Model | YOLO Segmentation |
 
 ## 📊 Project Results
 
 - **3,700+** 클라이밍 홀드 이미지 데이터 확보
 - **98%** 홀드 인식 정확도
-- **200+** 데이터 기반 테스트 수행
-- 실제 클라이밍 환경에서 시스템 통합 및 검증
+- **200+** 테스트 데이터 기반 검증
+- 실제 클라이밍 환경에서 Depth Camera 및 서보모터 통합 시스템 구현
 
 ---
 
