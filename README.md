@@ -1,9 +1,10 @@
 # 🧗 Climbing Beta
-### Computer Vision-Based Climbing Hold Detection & Real-Time Laser Guidance System
+### Computer Vision-Based Climbing Hold Detection & Laser Guidance System
 
 **초보 클라이머를 위한 AI 기반 클라이밍 홀드 인식 및 실시간 경로 안내 시스템**
 
-YOLO 기반 홀드 검출, Stereo Vision 기반 3D 좌표 추정, MediaPipe 기반 인체 관절 추적 기술을 결합하여 사용자의 클라이밍 동작을 분석하고, 서보모터와 레이저 포인터를 통해 다음 목표 홀드를 안내하는 시스템입니다.
+## 프로젝트 요약
+YOLO 기반 홀드 검출, depth camera 기반 3D 좌표 추정, MediaPipe 기반 인체 관절 추적 기술을 결합하여 사용자의 클라이밍 동작을 분석하고, 서보모터와 레이저 포인터를 통해 다음 목표 홀드를 안내하는 시스템입니다.
 
 <!-- 대표 시연 이미지 또는 GIF 삽입 -->
 <!-- 예시: ![Climbing Beta Demo](docs/images/demo.gif) -->
