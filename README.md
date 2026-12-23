@@ -24,7 +24,7 @@ Depth Camera/YOLO-홀드 검출, Depth Camera/Mediapipe-3D기반으로 인체 �
 | **Laser Guide** | Arduino와 서보모터를 이용한 목표 홀드 레이저 가이드 |
 | **Voice Feedback** | 음성 안내를 통한 클라이밍 성공/실패 안내 |
 
-## 🏗️ System Architecture
+## 🏗️ System Architecture(수정필요!!)
 
 ```mermaid
 flowchart TD
