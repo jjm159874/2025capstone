@@ -26,7 +26,7 @@ YOLO 기반 홀드 검출, depth camera 기반 3D 좌표 추정, MediaPipe 기�
 
 ```mermaid
 flowchart TD
-    A["Stereo Camera Input"] --> B["YOLO Hold Detection"]
+    A["depth camera Input"] --> B["YOLO Hold Detection"]
     B --> C["Hold Matching & ID Assignment"]
     C --> D["Stereo Vision 3D Reconstruction"]
     D --> E["Target Hold Position"]
