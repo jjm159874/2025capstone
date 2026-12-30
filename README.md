@@ -15,16 +15,16 @@ Depth Camera/YOLO-홀드 검출, Depth Camera/Mediapipe-3D기반으로 인체 �
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <b>System Implementation</b>
+     <td align="center" width="50%">
+      <b>INU demo</b>
       <br/>
-      <img src="image/b_block_demo.gif" width="100%"/>
-      <sub>AI 기반 홀드 인식 및 시스템 동작 테스트</sub>
+      <img src="image/inu_demo.gif" width="150%"/>
+      <sub>인천대 동작 테스트</sub>
     </td>
     <td align="center" width="50%">
-      <b>Real-world Demonstration</b>
+      <b>Bblock demo</b>
       <br/>
-      <img src="image/inu_demo.gif" width="100%"/>
+      <img src="image/b_block_demo.gif" width="150%"/>
       <sub>실제 클라이밍장에서의 경로 안내 시연</sub>
     </td>
   </tr>
