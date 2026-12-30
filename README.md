@@ -8,7 +8,29 @@ Intel RealSense Depth Camera와 Computer Vision 기술을 활용하여 클라이
 Depth Camera/YOLO-홀드 검출, Depth Camera/Mediapipe-3D기반으로 인체 관절 추적을 통하여 사용자가 목표 홀드에 도달했는지 판단, 서보모터+레이저 포인터 : 목표 홀드를 포인팅해준다.
 
 <!-- 프로젝트 대표 시연 GIF -->
-<!-- ![Climbing Beta Demo](docs/images/demo.gif) -->
+
+<!-- Project Demo GIFs -->
+
+## 🎥 Project Demonstration
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>System Implementation</b>
+      <br/>
+      <img src="image/b_block_demo.gif" width="100%"/>
+      <sub>AI 기반 홀드 인식 및 시스템 동작 테스트</sub>
+    </td>
+    <td align="center" width="50%">
+      <b>Real-world Demonstration</b>
+      <br/>
+      <img src="image/inu_demo.gif" width="100%"/>
+      <sub>실제 클라이밍장에서의 경로 안내 시연</sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ---
 
